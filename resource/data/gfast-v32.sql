@@ -11,7 +11,7 @@
  Target Server Version : 50736 (5.7.36)
  File Encoding         : 65001
 
- Date: 30/11/2026 14:28:39
+ Date: 30/11/2026 15:35:49
 */
 
 SET NAMES utf8mb4;
@@ -34,73 +34,72 @@ CREATE TABLE `casbin_rule`  (
 -- ----------------------------
 -- Records of casbin_rule
 -- ----------------------------
-INSERT INTO `casbin_rule` VALUES ('p', '1', '27', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '28', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '29', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '30', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '1', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '2', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '3', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '4', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '11', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '10', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '12', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '13', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '14', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '15', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '19', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '20', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '21', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '22', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '23', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '24', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '25', 'All', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '26', 'All', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('g', 'u_3', '1', '', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('g', 'u_3', '2', '', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('p', '2', '31', 'All', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('p', '2', '32', 'All', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('p', '2', '34', 'All', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('g', 'u_31', '2', '', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '35', 'All', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('p', '2', '33', 'All', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('g', 'u_7', '2', '', '', '', '');
 INSERT INTO `casbin_rule` VALUES ('g', 'u_7', '3', '', '', '', '');
-INSERT INTO `casbin_rule` VALUES ('p', '1', '142', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '132', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '134', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '133', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '135', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '117', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '126', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '128', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '127', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '129', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '130', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '121', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '123', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '122', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '124', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '125', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '136', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '137', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '119', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '120', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '118', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '141', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '139', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '140', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '138', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '115', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '116', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '107', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '109', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '108', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '110', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '111', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '112', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '113', 'All', NULL, NULL, NULL);
-INSERT INTO `casbin_rule` VALUES ('p', '1', '114', 'All', NULL, NULL, NULL);
+INSERT INTO `casbin_rule` VALUES ('p', '1', '27', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '28', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '121', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '122', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '123', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '124', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '125', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '29', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '126', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '127', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '128', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '129', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '130', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '30', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '132', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '133', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '134', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '135', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '1', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '2', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '3', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '4', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '11', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '118', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '119', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '120', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '10', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '12', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '13', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '14', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '115', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '116', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '15', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '19', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '20', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '21', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '117', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '22', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '23', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '24', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '25', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '26', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '107', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '108', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '109', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '110', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '111', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '112', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '113', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '114', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '136', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '137', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '138', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '139', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '140', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '141', 'All', '', '', '');
+INSERT INTO `casbin_rule` VALUES ('p', '1', '35', 'All', '', '', '');
 
 -- ----------------------------
 -- Table structure for casbin_rule_bak_20261130
@@ -723,7 +722,6 @@ INSERT INTO `sys_auth_rule` VALUES (69, 68, 'api/v1/system/modulesField/get', '�
 INSERT INTO `sys_auth_rule` VALUES (70, 68, 'api/v1/system/modulesField/add', '模型字段添加', '', '', '模型字段添加', 2, 0, 0, '', '', 0, 'sys_admin', 0, 0, 1, '', 0, '', NULL, NULL);
 INSERT INTO `sys_auth_rule` VALUES (71, 68, 'api/v1/system/modulesField/edit', '模型字段修改', '', '', '模型字段修改', 2, 0, 0, '', '', 0, 'sys_admin', 0, 0, 1, '', 0, '', NULL, NULL);
 INSERT INTO `sys_auth_rule` VALUES (72, 68, 'api/v1/system/modulesField/delete', '模型字段删除', '', '', '模型字段删除', 2, 0, 0, '', '', 0, 'sys_admin', 0, 0, 1, '', 0, '', NULL, NULL);
-INSERT INTO `sys_auth_rule` VALUES (73, 0, 'api/v1/cms/cmsArticle', '文章管理', 'iconfont icon-fuwenbenkuang', '', '文章管理', 0, 0, 0, '/cms/cmsArticle', 'layout/routerView/parent', 0, 'sys_admin', 0, 0, 1, '', 0, '', NULL, NULL);
 INSERT INTO `sys_auth_rule` VALUES (74, 73, 'api/v1/cms/cmsConfig/list', '配置设置', 'ele-Setting', '', '', 1, 0, 0, '/cms/cmsConfig/list', 'cms/cmsConfig/list/index', 0, 'sys_admin', 0, 0, 1, '', 0, '', NULL, '2023-02-08 10:21:00');
 INSERT INTO `sys_auth_rule` VALUES (75, 74, 'api/v1/cms/cmsConfig/get', 'CMS配置查询', '', '', 'CMS配置查询', 2, 0, 0, '', '', 0, 'sys_admin', 0, 0, 1, '', 0, '', NULL, NULL);
 INSERT INTO `sys_auth_rule` VALUES (76, 74, 'api/v1/cms/cmsConfig/add', 'CMS配置添加', '', '', 'CMS配置添加', 2, 0, 0, '', '', 0, 'sys_admin', 0, 0, 1, '', 0, '', NULL, NULL);
@@ -1161,13 +1159,54 @@ CREATE TABLE `sys_oper_log`  (
   `error_msg` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '错误消息',
   `oper_time` datetime NULL DEFAULT NULL COMMENT '操作时间',
   PRIMARY KEY (`oper_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = COMPACT;
+) ENGINE = InnoDB AUTO_INCREMENT = 44 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = COMPACT;
 
 -- ----------------------------
 -- Records of sys_oper_log
 -- ----------------------------
 INSERT INTO `sys_oper_log` VALUES (1, '清空操作日志', 0, '/api/v1/system/operLog/clear', 'DELETE', 1, 'demo', '财务部门', '/api/v1/system/operLog/clear', '::1', '内网IP', '{}', '', '2026-11-30 12:06:06');
 INSERT INTO `sys_oper_log` VALUES (2, '操作日志', 0, '/api/v1/system/operLog/list', 'GET', 1, 'demo', '财务部门', '/api/v1/system/operLog/list?pageNum=1&pageSize=10', '::1', '内网IP', '{\"pageNum\":\"1\",\"pageSize\":\"10\"}', '', '2026-11-30 12:06:06');
+INSERT INTO `sys_oper_log` VALUES (3, '按类型取字典', 0, '/api/v1/system/dict/data/getDictData', 'GET', 1, 'demo', '财务部门', '/api/v1/system/dict/data/getDictData?dictType=sys_oper_log_type&defaultValue=', '::1', '内网IP', '{\"defaultValue\":\"\",\"dictType\":\"sys_oper_log_type\"}', '', '2026-11-30 14:56:41');
+INSERT INTO `sys_oper_log` VALUES (4, '操作日志', 0, '/api/v1/system/operLog/list', 'GET', 1, 'demo', '财务部门', '/api/v1/system/operLog/list?pageNum=1&pageSize=10', '::1', '内网IP', '{\"pageNum\":\"1\",\"pageSize\":\"10\"}', '', '2026-11-30 14:56:41');
+INSERT INTO `sys_oper_log` VALUES (5, '按类型取字典', 0, '/api/v1/system/dict/data/getDictData', 'GET', 1, 'demo', '财务部门', '/api/v1/system/dict/data/getDictData?dictType=sys_yes_no&defaultValue=', '::1', '内网IP', '{\"defaultValue\":\"\",\"dictType\":\"sys_yes_no\"}', '', '2026-11-30 14:56:45');
+INSERT INTO `sys_oper_log` VALUES (6, '参数管理', 0, '/api/v1/system/config/list', 'GET', 1, 'demo', '财务部门', '/api/v1/system/config/list?pageNum=1&pageSize=10&configName=&configKey=&configType=', '::1', '内网IP', '{\"configKey\":\"\",\"configName\":\"\",\"configType\":\"\",\"pageNum\":\"1\",\"pageSize\":\"10\"}', '', '2026-11-30 14:56:45');
+INSERT INTO `sys_oper_log` VALUES (7, '按类型取字典', 0, '/api/v1/system/dict/data/getDictData', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dict/data/getDictData?dictType=sys_user_sex&defaultValue=', '::1', '内网IP', '{\"defaultValue\":\"\",\"dictType\":\"sys_user_sex\"}', '', '2026-11-30 14:56:51');
+INSERT INTO `sys_oper_log` VALUES (8, '部门树选择', 0, '/api/v1/system/dept/treeSelect', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dept/treeSelect', '::1', '内网IP', '{}', '', '2026-11-30 14:56:51');
+INSERT INTO `sys_oper_log` VALUES (9, '用户维护参数', 0, '/api/v1/system/user/params', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/params', '::1', '内网IP', '{}', '', '2026-11-30 14:56:51');
+INSERT INTO `sys_oper_log` VALUES (10, '用户管理', 0, '/api/v1/system/user/list', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/list?pageNum=1&pageSize=10&deptId=&mobile=&status=&keyWords=', '::1', '内网IP', '{\"deptId\":\"\",\"keyWords\":\"\",\"mobile\":\"\",\"pageNum\":\"1\",\"pageSize\":\"10\",\"status\":\"\"}', '', '2026-11-30 14:56:51');
+INSERT INTO `sys_oper_log` VALUES (11, '清除缓存', 0, '/api/v1/system/cache/remove', 'DELETE', 1, 'zs', '深圳总公司', '/api/v1/system/cache/remove', '::1', '内网IP', '{}', '', '2026-11-30 14:56:52');
+INSERT INTO `sys_oper_log` VALUES (12, '', 0, '/api/v1/system/user/getUserMenus', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/getUserMenus', '::1', '内网IP', '{}', '', '2026-11-30 14:56:52');
+INSERT INTO `sys_oper_log` VALUES (13, '部门树选择', 0, '/api/v1/system/dept/treeSelect', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dept/treeSelect', '::1', '内网IP', '{}', '', '2026-11-30 14:56:53');
+INSERT INTO `sys_oper_log` VALUES (14, '用户维护参数', 0, '/api/v1/system/user/params', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/params', '::1', '内网IP', '{}', '', '2026-11-30 14:56:53');
+INSERT INTO `sys_oper_log` VALUES (15, '用户管理', 0, '/api/v1/system/user/list', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/list?pageNum=1&pageSize=10&deptId=&mobile=&status=&keyWords=', '::1', '内网IP', '{\"deptId\":\"\",\"keyWords\":\"\",\"mobile\":\"\",\"pageNum\":\"1\",\"pageSize\":\"10\",\"status\":\"\"}', '', '2026-11-30 14:56:53');
+INSERT INTO `sys_oper_log` VALUES (16, '按类型取字典', 0, '/api/v1/system/dict/data/getDictData', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dict/data/getDictData?dictType=sys_user_sex&defaultValue=', '::1', '内网IP', '{\"defaultValue\":\"\",\"dictType\":\"sys_user_sex\"}', '', '2026-11-30 14:56:53');
+INSERT INTO `sys_oper_log` VALUES (17, '角色管理', 0, '/api/v1/system/role/list', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/role/list?roleName=&roleStatus=&pageNum=1&pageSize=10', '::1', '内网IP', '{\"pageNum\":\"1\",\"pageSize\":\"10\",\"roleName\":\"\",\"roleStatus\":\"\"}', '', '2026-11-30 14:56:55');
+INSERT INTO `sys_oper_log` VALUES (18, '按类型取字典', 0, '/api/v1/system/dict/data/getDictData', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dict/data/getDictData?dictType=sys_show_hide&defaultValue=', '::1', '内网IP', '{\"defaultValue\":\"\",\"dictType\":\"sys_show_hide\"}', '', '2026-11-30 14:56:56');
+INSERT INTO `sys_oper_log` VALUES (19, '菜单列表', 0, '/api/v1/system/menu/list', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/menu/list?title=&component=', '::1', '内网IP', '{\"component\":\"\",\"title\":\"\"}', '', '2026-11-30 14:56:56');
+INSERT INTO `sys_oper_log` VALUES (20, '按类型取字典', 0, '/api/v1/system/dict/data/getDictData', 'GET', 1, 'demo', '财务部门', '/api/v1/system/dict/data/getDictData?dictType=sys_show_hide&defaultValue=', '::1', '内网IP', '{\"defaultValue\":\"\",\"dictType\":\"sys_show_hide\"}', '', '2026-11-30 14:57:06');
+INSERT INTO `sys_oper_log` VALUES (21, '菜单列表', 0, '/api/v1/system/menu/list', 'GET', 1, 'demo', '财务部门', '/api/v1/system/menu/list?title=&component=', '::1', '内网IP', '{\"component\":\"\",\"title\":\"\"}', '', '2026-11-30 14:57:06');
+INSERT INTO `sys_oper_log` VALUES (22, '部门管理', 0, '/api/v1/system/dept/list', 'GET', 1, 'demo', '财务部门', '/api/v1/system/dept/list?pageNum=1&pageSize=10&deptName=&status=', '::1', '内网IP', '{\"deptName\":\"\",\"pageNum\":\"1\",\"pageSize\":\"10\",\"status\":\"\"}', '', '2026-11-30 14:57:08');
+INSERT INTO `sys_oper_log` VALUES (23, '角色管理', 0, '/api/v1/system/role/list', 'GET', 1, 'demo', '财务部门', '/api/v1/system/role/list?roleName=&roleStatus=&pageNum=1&pageSize=10', '::1', '内网IP', '{\"pageNum\":\"1\",\"pageSize\":\"10\",\"roleName\":\"\",\"roleStatus\":\"\"}', '', '2026-11-30 14:57:09');
+INSERT INTO `sys_oper_log` VALUES (24, '获取角色', 0, '/api/v1/system/role/get', 'GET', 1, 'demo', '财务部门', '/api/v1/system/role/get?id=1', '::1', '内网IP', '{\"id\":\"1\"}', '', '2026-11-30 14:57:10');
+INSERT INTO `sys_oper_log` VALUES (25, '角色维护参数', 0, '/api/v1/system/role/getParams', 'GET', 1, 'demo', '财务部门', '/api/v1/system/role/getParams', '::1', '内网IP', '{}', '', '2026-11-30 14:57:10');
+INSERT INTO `sys_oper_log` VALUES (26, '修改角色', 0, '/api/v1/system/role/edit', 'PUT', 1, 'demo', '财务部门', '/api/v1/system/role/edit', '::1', '内网IP', '{\"createdAt\":\"2022-04-01 11:38:39\",\"dataScope\":3,\"id\":1,\"listOrder\":0,\"menuIds\":[27,28,121,122,123,124,125,29,126,127,128,129,130,30,132,133,134,135,1,2,3,4,11,118,119,120,10,12,13,14,115,116,15,19,20,21,117,22,23,24,25,26,107,108,109,110,111,112,113,114,136,137,138,139,140,141,35],\"name\":\"超级管理员\",\"remark\":\"备注\",\"status\":1,\"updatedAt\":\"2022-04-28 10:00:15\"}', '', '2026-11-30 14:57:18');
+INSERT INTO `sys_oper_log` VALUES (27, '角色管理', 0, '/api/v1/system/role/list', 'GET', 1, 'demo', '财务部门', '/api/v1/system/role/list?roleName=&roleStatus=&pageNum=1&pageSize=10', '::1', '内网IP', '{\"pageNum\":\"1\",\"pageSize\":\"10\",\"roleName\":\"\",\"roleStatus\":\"\"}', '', '2026-11-30 14:57:18');
+INSERT INTO `sys_oper_log` VALUES (28, '', 0, '/api/v1/system/user/getUserMenus', 'GET', 1, 'demo', '财务部门', '/api/v1/system/user/getUserMenus', '::1', '内网IP', '{}', '', '2026-11-30 14:57:18');
+INSERT INTO `sys_oper_log` VALUES (29, '清除缓存', 0, '/api/v1/system/cache/remove', 'DELETE', 1, 'demo', '财务部门', '/api/v1/system/cache/remove', '::1', '内网IP', '{}', '', '2026-11-30 14:57:21');
+INSERT INTO `sys_oper_log` VALUES (30, '', 0, '/api/v1/system/user/getUserMenus', 'GET', 1, 'demo', '财务部门', '/api/v1/system/user/getUserMenus', '::1', '内网IP', '{}', '', '2026-11-30 14:57:21');
+INSERT INTO `sys_oper_log` VALUES (31, '角色管理', 0, '/api/v1/system/role/list', 'GET', 1, 'demo', '财务部门', '/api/v1/system/role/list?roleName=&roleStatus=&pageNum=1&pageSize=10', '::1', '内网IP', '{\"pageNum\":\"1\",\"pageSize\":\"10\",\"roleName\":\"\",\"roleStatus\":\"\"}', '', '2026-11-30 14:57:21');
+INSERT INTO `sys_oper_log` VALUES (32, '部门树选择', 0, '/api/v1/system/dept/treeSelect', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dept/treeSelect', '::1', '内网IP', '{}', '', '2026-11-30 14:57:58');
+INSERT INTO `sys_oper_log` VALUES (33, '用户维护参数', 0, '/api/v1/system/user/params', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/params', '::1', '内网IP', '{}', '', '2026-11-30 14:57:58');
+INSERT INTO `sys_oper_log` VALUES (34, '按类型取字典', 0, '/api/v1/system/dict/data/getDictData', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dict/data/getDictData?dictType=sys_user_sex&defaultValue=', '::1', '内网IP', '{\"defaultValue\":\"\",\"dictType\":\"sys_user_sex\"}', '', '2026-11-30 14:57:58');
+INSERT INTO `sys_oper_log` VALUES (35, '用户管理', 0, '/api/v1/system/user/list', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/list?pageNum=1&pageSize=10&deptId=&mobile=&status=&keyWords=', '::1', '内网IP', '{\"deptId\":\"\",\"keyWords\":\"\",\"mobile\":\"\",\"pageNum\":\"1\",\"pageSize\":\"10\",\"status\":\"\"}', '', '2026-11-30 14:57:58');
+INSERT INTO `sys_oper_log` VALUES (36, '部门管理', 0, '/api/v1/system/dept/list', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dept/list?pageNum=1&pageSize=10&deptName=&status=', '::1', '内网IP', '{\"deptName\":\"\",\"pageNum\":\"1\",\"pageSize\":\"10\",\"status\":\"\"}', '', '2026-11-30 14:57:59');
+INSERT INTO `sys_oper_log` VALUES (37, '按类型取字典', 0, '/api/v1/system/dict/data/getDictData', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dict/data/getDictData?dictType=sys_user_sex&defaultValue=', '::1', '内网IP', '{\"defaultValue\":\"\",\"dictType\":\"sys_user_sex\"}', '', '2026-11-30 14:58:02');
+INSERT INTO `sys_oper_log` VALUES (38, '部门树选择', 0, '/api/v1/system/dept/treeSelect', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/dept/treeSelect', '::1', '内网IP', '{}', '', '2026-11-30 14:58:02');
+INSERT INTO `sys_oper_log` VALUES (39, '用户管理', 0, '/api/v1/system/user/list', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/list?pageNum=1&pageSize=10&deptId=&mobile=&status=&keyWords=', '::1', '内网IP', '{\"deptId\":\"\",\"keyWords\":\"\",\"mobile\":\"\",\"pageNum\":\"1\",\"pageSize\":\"10\",\"status\":\"\"}', '', '2026-11-30 14:58:02');
+INSERT INTO `sys_oper_log` VALUES (40, '用户维护参数', 0, '/api/v1/system/user/params', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/params', '::1', '内网IP', '{}', '', '2026-11-30 14:58:02');
+INSERT INTO `sys_oper_log` VALUES (41, '获取用户信息', 0, '/api/v1/system/user/getEdit', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/getEdit?id=5', '::1', '内网IP', '{\"id\":\"5\"}', '', '2026-11-30 14:58:03');
+INSERT INTO `sys_oper_log` VALUES (42, '修改用户', 0, '/api/v1/system/user/edit', 'PUT', 1, 'zs', '深圳总公司', '/api/v1/system/user/edit', '::1', '内网IP', '{\"deptId\":101,\"email\":\"123@qq.com\",\"isAdmin\":0,\"mobile\":\"13845696696\",\"nickName\":\"测试2\",\"password\":\"-\",\"postIds\":[2],\"remark\":\"\",\"roleIds\":[],\"sex\":\"0\",\"status\":1,\"userId\":5,\"userName\":\"test\"}', '', '2026-11-30 14:58:04');
+INSERT INTO `sys_oper_log` VALUES (43, '用户管理', 0, '/api/v1/system/user/list', 'GET', 1, 'zs', '深圳总公司', '/api/v1/system/user/list?pageNum=1&pageSize=10&deptId=&mobile=&status=&keyWords=', '::1', '内网IP', '{\"deptId\":\"\",\"keyWords\":\"\",\"mobile\":\"\",\"pageNum\":\"1\",\"pageSize\":\"10\",\"status\":\"\"}', '', '2026-11-30 14:58:04');
 
 -- ----------------------------
 -- Table structure for sys_post
@@ -1221,7 +1260,7 @@ CREATE TABLE `sys_role`  (
 -- ----------------------------
 -- Records of sys_role
 -- ----------------------------
-INSERT INTO `sys_role` VALUES (1, 1, 0, '超级管理员', '备注', 3, '2022-04-01 11:38:39', '2022-04-28 10:00:15');
+INSERT INTO `sys_role` VALUES (1, 1, 0, '超级管理员', '备注', 3, '2022-04-01 11:38:39', '2026-11-30 14:57:18');
 INSERT INTO `sys_role` VALUES (2, 1, 0, '普通管理员', '备注', 3, '2022-04-01 11:38:39', '2022-04-28 10:01:34');
 INSERT INTO `sys_role` VALUES (3, 1, 0, '站点管理员', '站点管理人员', 3, '2022-04-01 11:38:39', '2022-04-01 11:38:39');
 INSERT INTO `sys_role` VALUES (4, 1, 0, '初级管理员', '初级管理员', 3, '2022-04-01 11:38:39', '2022-04-01 11:38:39');
@@ -1286,7 +1325,7 @@ INSERT INTO `sys_user` VALUES (1, 'admin', '13578342363', '超级管理员', 0, 
 INSERT INTO `sys_user` VALUES (2, 'yixiaohu', '13699885599', '奈斯', 0, '542a6e44dbac171f260fc4a032cd5522', 'dlqVVBTADg', 1, 'yxh@qq.com', 1, 'upload_file/2022-11-04/co3e5ljknns8jhlp8s.jpg', 102, '备注', 1, '', '', '::1', '2022-11-04 09:54:56', '2021-06-22 17:58:00', '2022-11-04 17:54:56', NULL);
 INSERT INTO `sys_user` VALUES (3, 'zs', '16399669855', '张三', 0, 'bbc07c5484fdea1466247baa6165a6d3', 'WFeRA5k8jS', 1, 'zs@qq.com', 0, 'https://yxh-1301841944.cos.ap-chongqing.myqcloud.com/gfast/2021-08-02/cd8nif79egjg9kbkgk.jpeg', 101, '', 1, '', '', '::1', '2026-11-30 11:58:12', '2021-06-22 17:58:00', '2026-11-30 11:57:24', NULL);
 INSERT INTO `sys_user` VALUES (4, 'qlgl', '13758596696', '测试c', 0, '542a6e44dbac171f260fc4a032cd5522', 'dlqVVBTADg', 1, 'qlgl@qq.com', 0, '', 102, '', 1, '', '', '127.0.0.1', NULL, '2021-06-22 17:58:00', '2022-11-03 15:44:20', NULL);
-INSERT INTO `sys_user` VALUES (5, 'test', '13845696696', '测试2', 0, '542a6e44dbac171f260fc4a032cd5522', 'dlqVVBTADg', 1, '123@qq.com', 0, '', 101, '', 0, '', '', '::1', '2022-03-30 10:50:39', '2021-06-22 17:58:00', '2022-11-03 15:44:10', NULL);
+INSERT INTO `sys_user` VALUES (5, 'test', '13845696696', '测试2', 0, '542a6e44dbac171f260fc4a032cd5522', 'dlqVVBTADg', 1, '123@qq.com', 0, '', 101, '', 0, '', '', '::1', '2022-03-30 10:50:39', '2021-06-22 17:58:00', '2026-11-30 14:58:04', NULL);
 INSERT INTO `sys_user` VALUES (6, '18999998889', '13755866654', '刘大大', 0, '5df78d20315a5af61f45d20f72c184fc', 'lC6OoXDCbM', 1, '1223@qq.com', 0, '', 103, '', 1, '', '', '[::1]', '2022-02-25 14:29:22', '2021-06-22 17:58:00', '2022-11-03 17:05:07', NULL);
 INSERT INTO `sys_user` VALUES (7, 'zmm', '13788566696', '张明明', 0, '542a6e44dbac171f260fc4a032cd5522', 'dlqVVBTADg', 1, '11123@qq.com', 0, '', 104, '', 1, '', '', '127.0.0.1', '2026-11-30 11:32:06', '2021-06-22 17:58:00', '2025-06-11 17:49:21', NULL);
 INSERT INTO `sys_user` VALUES (8, 'lxx', '13756566696', '李小小', 0, '542a6e44dbac171f260fc4a032cd5522', 'dlqVVBTADg', 1, '123333@qq.com', 0, '', 101, '', 1, '', '', '127.0.0.1', NULL, '2021-06-22 17:58:00', '2022-04-12 17:55:45', NULL);
