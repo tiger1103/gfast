@@ -19,8 +19,6 @@ type LoginLogSearchReq struct {
 	LoginName     string `p:"userName"`      //登陆名
 	Status        string `p:"status"`        //状态
 	Ipaddr        string `p:"ipaddr"`        //登录地址
-	SortName      string `p:"orderByColumn"` //排序字段
-	SortOrder     string `p:"isAsc"`         //排序方式
 	LoginLocation string `p:"loginLocation"` //登录地点
 	commonApi.PageReq
 }

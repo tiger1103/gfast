@@ -6,6 +6,7 @@
 .idea/
 .settings/
 .vscode/
+.dsh
 vendor/
 composer.lock
 gitpush.sh

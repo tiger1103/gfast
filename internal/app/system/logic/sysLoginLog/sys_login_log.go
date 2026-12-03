@@ -70,12 +70,8 @@ func (s *sSysLoginLog) List(ctx context.Context, req *system.LoginLogSearchReq) 
 	if len(req.DateRange) != 0 {
 		m = m.Where("login_time >=? AND login_time <=?", req.DateRange[0], req.DateRange[1])
 	}
-	if req.SortName != "" {
-		if req.SortOrder != "" {
-			order = req.SortName + " " + req.SortOrder
-		} else {
-			order = req.SortName + " DESC"
-		}
+	if req.OrderBy != "" {
+		order = req.OrderBy
 	}
 	err = g.Try(ctx, func(ctx context.Context) {
 		res.Total, err = m.Count()
