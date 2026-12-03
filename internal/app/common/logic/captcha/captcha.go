@@ -14,7 +14,8 @@ import (
 	"github.com/tiger1103/gfast/v3/internal/app/common/service"
 )
 
-func init() {
+// Register 注册服务回调（由 boot 层收集，入口文件统一执行）
+func Register() {
 	service.RegisterCaptcha(New())
 }
 

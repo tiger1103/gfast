@@ -5,11 +5,22 @@
 package logic
 
 import (
-	_ "github.com/tiger1103/gfast/v3/internal/app/common/logic/cache"
-	_ "github.com/tiger1103/gfast/v3/internal/app/common/logic/captcha"
-	_ "github.com/tiger1103/gfast/v3/internal/app/common/logic/eventBus"
-	_ "github.com/tiger1103/gfast/v3/internal/app/common/logic/middleware"
-	_ "github.com/tiger1103/gfast/v3/internal/app/common/logic/sysConfig"
-	_ "github.com/tiger1103/gfast/v3/internal/app/common/logic/sysDictData"
-	_ "github.com/tiger1103/gfast/v3/internal/app/common/logic/sysDictType"
+	cache "github.com/tiger1103/gfast/v3/internal/app/common/logic/cache"
+	captcha "github.com/tiger1103/gfast/v3/internal/app/common/logic/captcha"
+	eventBus "github.com/tiger1103/gfast/v3/internal/app/common/logic/eventBus"
+	middleware "github.com/tiger1103/gfast/v3/internal/app/common/logic/middleware"
+	sysConfig "github.com/tiger1103/gfast/v3/internal/app/common/logic/sysConfig"
+	sysDictData "github.com/tiger1103/gfast/v3/internal/app/common/logic/sysDictData"
+	sysDictType "github.com/tiger1103/gfast/v3/internal/app/common/logic/sysDictType"
 )
+
+// Register 收集本模块所有服务注册回调（由 boot 层收集，入口文件统一执行）
+func Register() {
+	cache.Register()
+	captcha.Register()
+	eventBus.Register()
+	middleware.Register()
+	sysConfig.Register()
+	sysDictData.Register()
+	sysDictType.Register()
+}
