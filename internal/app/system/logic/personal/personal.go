@@ -10,6 +10,7 @@ package personal
 import (
 	"context"
 	"github.com/gogf/gf/v2/database/gdb"
+	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/gogf/gf/v2/util/grand"
 	"github.com/tiger1103/gfast/v3/api/v1/system"
@@ -84,6 +85,14 @@ func (s *sPersonal) EditPersonal(ctx context.Context, req *system.PersonalEditRe
 
 func (s *sPersonal) ResetPwdPersonal(ctx context.Context, req *system.PersonalResetPwdReq) (res *system.PersonalResetPwdRes, err error) {
 	userId := service.Context().GetUserId(ctx)
+	user, err := service.SysUser().GetUserInfoById(ctx, userId, true)
+	if err != nil {
+		return
+	}
+	if !verifyOldPassword(user, req.OldPassword) {
+		err = gerror.New("原密码错误")
+		return
+	}
 	salt := grand.S(10)
 	password := libUtils.EncryptPassword(req.Password, salt)
 	err = g.Try(ctx, func(ctx context.Context) {
@@ -93,5 +102,24 @@ func (s *sPersonal) ResetPwdPersonal(ctx context.Context, req *system.PersonalRe
 		})
 		liberr.ErrIsNil(ctx, err, "重置用户密码失败")
 	})
+	if err != nil {
+		return
+	}
+	// 改密后撤销当前登录 token，要求使用新密码重新登录。
+	if r := g.RequestFromCtx(ctx); r != nil {
+		if token := service.GfToken().GetRequestToken(r); token != "" {
+			if tokenErr := service.GfToken().RemoveToken(ctx, token); tokenErr != nil {
+				g.Log().Error(ctx, tokenErr)
+			}
+		}
+	}
 	return
+}
+
+// verifyOldPassword 校验当前登录用户输入的原密码是否与库中密码一致。
+func verifyOldPassword(user *entity.SysUser, oldPassword string) bool {
+	if user == nil || user.UserPassword == "" {
+		return false
+	}
+	return libUtils.EncryptPassword(oldPassword, user.UserSalt) == user.UserPassword
 }

@@ -17,6 +17,7 @@ import (
 	"github.com/tiger1103/gfast/v3/internal/app/system/dao"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model"
 	"github.com/tiger1103/gfast/v3/internal/app/system/service"
+	"github.com/tiger1103/gfast/v3/library/libUtils"
 	"github.com/tiger1103/gfast/v3/library/liberr"
 )
 
@@ -36,13 +37,10 @@ type sSysLoginLog struct {
 }
 
 func (s *sSysLoginLog) Invoke(ctx context.Context, data *model.LoginLogParams) {
-	s.Pool.Add(
-		ctx,
-		func(ctx context.Context) {
-			//写入日志数据
-			service.SysUser().LoginLog(ctx, data)
-		},
-	)
+	libUtils.InvokeAsync(s.Pool, ctx, "写入登录日志", func(ctx context.Context) {
+		//写入日志数据
+		service.SysUser().LoginLog(ctx, data)
+	})
 }
 
 func (s *sSysLoginLog) List(ctx context.Context, req *system.LoginLogSearchReq) (res *system.LoginLogSearchRes, err error) {

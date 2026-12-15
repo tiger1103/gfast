@@ -80,6 +80,16 @@ system:
   cache:
     model: "redis"  #缓存模式 memory OR redis
     prefix: "gFastV3Cache:" #缓存前缀
+  # 登录防护：单IP请求限速 + 单账号失败锁定（验证码失败只消耗IP额度，不计入账号失败次数）
+  loginGuard:
+    enabled: true
+    window: 300           # 计数窗口（秒）
+    maxAttempts: 60       # 窗口内单IP最大请求次数（登录与验证码获取各自独立计数），<=0 表示不限制
+    maxFailures: 5        # 窗口内单账号最大密码失败次数，<=0 表示不锁定
+    lockDuration: 900     # 账号锁定时长（秒）
+    # 只有直连对端命中该列表时才采信 X-Forwarded-For/X-Real-IP；
+    # 反向代理/Ingress 不在本机时必须补充其地址段，否则所有请求会被算成代理一个IP
+    trustedProxies: ["127.0.0.1/32", "::1/128"]
 
 #casbin配置
 casbin:

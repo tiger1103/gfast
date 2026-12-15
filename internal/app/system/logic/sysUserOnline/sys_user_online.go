@@ -22,6 +22,7 @@ import (
 	"github.com/tiger1103/gfast/v3/internal/app/system/model/do"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model/entity"
 	"github.com/tiger1103/gfast/v3/internal/app/system/service"
+	"github.com/tiger1103/gfast/v3/library/libUtils"
 	"github.com/tiger1103/gfast/v3/library/liberr"
 )
 
@@ -41,7 +42,7 @@ type sSysUserOnline struct {
 }
 
 func (s *sSysUserOnline) Invoke(ctx context.Context, params *model.SysUserOnlineParams) {
-	s.Pool.Add(ctx, func(ctx context.Context) {
+	libUtils.InvokeAsync(s.Pool, ctx, "保存在线状态", func(ctx context.Context) {
 		//写入数据
 		s.SaveOnline(ctx, params)
 	})

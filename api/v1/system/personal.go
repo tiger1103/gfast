@@ -52,8 +52,9 @@ type PersonalEditRes struct {
 }
 
 type PersonalResetPwdReq struct {
-	g.Meta   `path:"/personal/resetPwd" tags:"用户管理" method:"put" summary:"重置个人密码"`
-	Password string `p:"password" v:"required|password#密码不能为空|密码以字母开头，只能包含字母、数字和下划线，长度在6~18之间"`
+	g.Meta      `path:"/personal/resetPwd" tags:"用户管理" method:"put" summary:"重置个人密码"`
+	OldPassword string `p:"oldPassword" v:"required#原密码不能为空"`
+	Password    string `p:"password" v:"required|password#密码不能为空|密码以字母开头，只能包含字母、数字和下划线，长度在6~18之间"`
 	commonApi.Author
 }
 

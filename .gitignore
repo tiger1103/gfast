@@ -7,6 +7,7 @@
 .settings/
 .vscode/
 .dsh
+.openidea
 vendor/
 composer.lock
 gitpush.sh

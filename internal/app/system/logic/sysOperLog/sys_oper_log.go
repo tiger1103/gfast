@@ -77,7 +77,7 @@ func (s *sOperateLog) OperationLog(r *ghttp.Request) {
 }
 
 func (s *sOperateLog) Invoke(ctx context.Context, data *model.SysOperLogAdd) {
-	s.Pool.Add(ctx, func(ctx context.Context) {
+	libUtils.InvokeAsync(s.Pool, ctx, "写入操作日志", func(ctx context.Context) {
 		//写入日志数据
 		s.operationLogAdd(ctx, data)
 	})

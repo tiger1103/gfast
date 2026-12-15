@@ -16,6 +16,7 @@ import (
 	"github.com/gogf/gf/v2/util/gconv"
 	"github.com/gogf/gf/v2/util/gmode"
 	"github.com/tiger1103/gfast/v3/api/v1/system"
+	"github.com/tiger1103/gfast/v3/internal/app/common/loginguard"
 	commonService "github.com/tiger1103/gfast/v3/internal/app/common/service"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model"
 	"github.com/tiger1103/gfast/v3/internal/app/system/service"
@@ -36,7 +37,15 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 		token       string
 		permissions []string
 		menuList    []*model.UserMenus
+		ip          = libUtils.GetClientIp(ctx)
+		userAgent   = libUtils.GetUserAgent(ctx)
+		guard       = loginguard.Default()
 	)
+	// 请求限速与账号锁定检查：先于验证码与密码校验，避免验证码和密码被批量试探
+	if err = guard.Check(ctx, loginguard.SceneLogin, loginguard.ClientIp(ctx), req.Username); err != nil {
+		g.Log().Warningf(ctx, "登录请求被登录防护拦截：ip=%s username=%s err=%v", ip, req.Username, err)
+		return
+	}
 	//判断验证码是否正确
 	debug := gmode.IsDevelop()
 	if !debug {
@@ -45,10 +54,10 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 			return
 		}
 	}
-	ip := libUtils.GetClientIp(ctx)
-	userAgent := libUtils.GetUserAgent(ctx)
 	user, err = service.SysUser().GetAdminUserByUsernamePassword(ctx, req)
 	if err != nil {
+		// 仅密码校验失败才计入账号失败次数（验证码已通过），避免用无效验证码恶意锁定他人账号
+		guard.Failure(ctx, loginguard.SceneLogin, req.Username)
 		// 保存登录失败的日志信息
 		service.SysLoginLog().Invoke(gctx.New(), &model.LoginLogParams{
 			Status:    0,
@@ -60,6 +69,8 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 		})
 		return
 	}
+	// 登录成功：清除该账号的失败计数与锁定状态
+	guard.Success(ctx, loginguard.SceneLogin, req.Username)
 	err = service.SysUser().UpdateLoginInfo(ctx, user.Id, ip)
 	if err != nil {
 		return
