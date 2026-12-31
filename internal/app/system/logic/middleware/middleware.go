@@ -14,10 +14,12 @@ import (
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/gogf/gf/v2/net/ghttp"
 	"github.com/gogf/gf/v2/util/gconv"
+	"github.com/tiger1103/gfast-token/gftoken"
 	commonService "github.com/tiger1103/gfast/v3/internal/app/common/service"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model"
 	"github.com/tiger1103/gfast/v3/internal/app/system/service"
 	"github.com/tiger1103/gfast/v3/library/libResponse"
+	"github.com/tiger1103/gfast/v3/library/libToken"
 )
 
 // Register 注册服务回调（由 boot 层收集，入口文件统一执行）
@@ -105,9 +107,44 @@ func (s *sMiddleware) Ctx(r *ghttp.Request) {
 		r.Middleware.Next()
 		return
 	}
+	if customCtx.User == nil || customCtx.User.LoginUserRes == nil {
+		r.Middleware.Next()
+		return
+	}
+	// token 必须仍匹配当前用户口令哈希版本：改密、管理员重置或哈希升级后，
+	// 即使旧 token 尚未从缓存/在线记录中清除，也不能继续访问受保护接口。
+	token := service.GfToken().GetRequestToken(r)
+	if token == "" {
+		writeTokenInvalid(r)
+		return
+	}
+	_, tokenKey, keyErr := service.GfToken().GetTokenData(ctx, token)
+	if keyErr != nil {
+		writeTokenInvalid(r)
+		return
+	}
+	freshUser, userErr := service.SysUser().GetUserById(ctx, customCtx.User.Id)
+	multiLogin := g.Cfg().MustGet(ctx, "gfToken.multiLogin").Bool()
+	if userErr != nil || freshUser == nil || freshUser.Id == 0 || freshUser.UserStatus == 0 ||
+		!libToken.Matches(tokenKey, libToken.Key(freshUser.Id, freshUser.UserName, freshUser.UserPassword), multiLogin) {
+		if userErr != nil {
+			g.Log().Error(ctx, userErr)
+		}
+		// 口令版本已变化（或账号被禁用/删除），按 token 失效处理，避免继续执行业务处理器。
+		writeTokenInvalid(r)
+		return
+	}
 	service.Context().Init(r, customCtx)
 	// 执行下一步请求逻辑
 	r.Middleware.Next()
+}
+
+// writeTokenInvalid 返回与 gfast-token 中间件一致的失效结构，前端据此跳转登录。
+func writeTokenInvalid(r *ghttp.Request) {
+	r.Response.WriteJson(&gftoken.AuthFailed{
+		Code:    gftoken.FailedAuthCode,
+		Message: "token已失效",
+	})
 }
 
 // Auth 权限判断处理中间件

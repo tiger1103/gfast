@@ -29,6 +29,8 @@ const (
 	SceneLogin = "login"
 	// SceneCaptcha 验证码获取接口
 	SceneCaptcha = "captcha"
+	// SceneResetPwd 个人中心修改密码
+	SceneResetPwd = "resetPwd"
 )
 
 // 默认参数：配置缺省或非法时生效。

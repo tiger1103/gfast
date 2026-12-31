@@ -107,13 +107,9 @@ func (s *sOperateLog) operationLogAdd(ctx context.Context, data *model.SysOperLo
 		OperIp:        data.ClientIp,
 		OperLocation:  libUtils.GetCityByIp(ctx, data.ClientIp),
 		OperTime:      gtime.Now(),
-		OperParam:     data.Params,
+		OperParam:     sanitizeParams(data.Params),
 	}
-	rawQuery := data.Url.RawQuery
-	if rawQuery != "" {
-		rawQuery = "?" + rawQuery
-	}
-	insertData.OperUrl = data.Url.Path + rawQuery
+	insertData.OperUrl = sanitizeURL(data.Url)
 	_, err = dao.SysOperLog.Ctx(ctx).Insert(insertData)
 	if err != nil {
 		g.Log().Error(ctx, err)
@@ -160,10 +156,10 @@ func (s *sOperateLog) List(ctx context.Context, req *system.SysOperLogSearchReq)
 				RequestMethod: v.RequestMethod,
 				OperName:      v.OperName,
 				DeptName:      v.DeptName,
-				OperUrl:       v.OperUrl,
+				OperUrl:       sanitizeURLString(v.OperUrl),
 				OperIp:        v.OperIp,
 				OperLocation:  v.OperLocation,
-				OperParam:     v.OperParam,
+				OperParam:     sanitizeString(v.OperParam),
 				OperTime:      v.OperTime,
 			}
 		}
@@ -176,6 +172,11 @@ func (s *sOperateLog) GetByOperId(ctx context.Context, operId uint64) (res *mode
 		err = dao.SysOperLog.Ctx(ctx).WithAll().Where(dao.SysOperLog.Columns().OperId, operId).Scan(&res)
 		liberr.ErrIsNil(ctx, err, "获取信息失败")
 	})
+	if err == nil && res != nil {
+		// 历史日志可能包含未脱敏的原文，读取时再次遮盖避免通过接口继续泄露。
+		res.OperUrl = sanitizeURLString(res.OperUrl)
+		res.OperParam = sanitizeString(res.OperParam)
+	}
 	return
 }
 

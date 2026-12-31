@@ -31,3 +31,12 @@ func TestVerifyOldPassword(t *testing.T) {
 		t.Fatal("用户信息为空时不应校验通过")
 	}
 }
+
+func TestValidateNewPassword(t *testing.T) {
+	if err := validateNewPassword("OldPass#123", "OldPass#123"); err == nil {
+		t.Fatal("新密码与原密码相同时应拒绝")
+	}
+	if err := validateNewPassword("OldPass#123", "NewPass#456"); err != nil {
+		t.Fatalf("不同的新密码不应被拒绝: %v", err)
+	}
+}

@@ -9,17 +9,19 @@ package personal
 
 import (
 	"context"
+	"strconv"
+
 	"github.com/gogf/gf/v2/database/gdb"
 	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
-	"github.com/gogf/gf/v2/util/grand"
 	"github.com/tiger1103/gfast/v3/api/v1/system"
+	"github.com/tiger1103/gfast/v3/internal/app/common/loginguard"
 	"github.com/tiger1103/gfast/v3/internal/app/system/dao"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model/do"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model/entity"
 	service "github.com/tiger1103/gfast/v3/internal/app/system/service"
-	"github.com/tiger1103/gfast/v3/library/libUtils"
+	"github.com/tiger1103/gfast/v3/library/libPassword"
 	"github.com/tiger1103/gfast/v3/library/liberr"
 )
 
@@ -85,19 +87,33 @@ func (s *sPersonal) EditPersonal(ctx context.Context, req *system.PersonalEditRe
 
 func (s *sPersonal) ResetPwdPersonal(ctx context.Context, req *system.PersonalResetPwdReq) (res *system.PersonalResetPwdRes, err error) {
 	userId := service.Context().GetUserId(ctx)
+	identity := strconv.FormatUint(userId, 10)
+	guard := loginguard.Default()
+	// 修改密码接口同样限制请求频率与错误原密码重试次数，避免 token 泄露后被暴力试探。
+	if err = guard.Check(ctx, loginguard.SceneResetPwd, loginguard.ClientIp(ctx), identity); err != nil {
+		return
+	}
 	user, err := service.SysUser().GetUserInfoById(ctx, userId, true)
 	if err != nil {
 		return
 	}
 	if !verifyOldPassword(user, req.OldPassword) {
+		guard.Failure(ctx, loginguard.SceneResetPwd, identity)
 		err = gerror.New("原密码错误")
 		return
 	}
-	salt := grand.S(10)
-	password := libUtils.EncryptPassword(req.Password, salt)
+	guard.Success(ctx, loginguard.SceneResetPwd, identity)
+	if err = validateNewPassword(req.OldPassword, req.Password); err != nil {
+		return
+	}
+	password, hashErr := libPassword.Hash(req.Password)
+	if hashErr != nil {
+		err = gerror.Wrap(hashErr, "重置用户密码失败")
+		return
+	}
 	err = g.Try(ctx, func(ctx context.Context) {
 		_, err = dao.SysUser.Ctx(ctx).WherePri(userId).Update(g.Map{
-			dao.SysUser.Columns().UserSalt:     salt,
+			dao.SysUser.Columns().UserSalt:     "",
 			dao.SysUser.Columns().UserPassword: password,
 		})
 		liberr.ErrIsNil(ctx, err, "重置用户密码失败")
@@ -105,12 +121,11 @@ func (s *sPersonal) ResetPwdPersonal(ctx context.Context, req *system.PersonalRe
 	if err != nil {
 		return
 	}
-	// 改密后撤销当前登录 token，要求使用新密码重新登录。
-	if r := g.RequestFromCtx(ctx); r != nil {
-		if token := service.GfToken().GetRequestToken(r); token != "" {
-			if tokenErr := service.GfToken().RemoveToken(ctx, token); tokenErr != nil {
-				g.Log().Error(ctx, tokenErr)
-			}
+	// 改密后撤销该用户全部在线 access token；鉴权中间件还会校验 token 口令版本，
+	// 即使在线记录缺失或异步写入延迟，旧 token 也会立即失效。
+	if user.UserName != "" {
+		if revokeErr := service.SysUserOnline().ForceLogoutByUserName(ctx, user.UserName); revokeErr != nil {
+			g.Log().Errorf(ctx, "改密后吊销在线会话失败 userId=%d err=%v", userId, revokeErr)
 		}
 	}
 	return
@@ -121,5 +136,14 @@ func verifyOldPassword(user *entity.SysUser, oldPassword string) bool {
 	if user == nil || user.UserPassword == "" {
 		return false
 	}
-	return libUtils.EncryptPassword(oldPassword, user.UserSalt) == user.UserPassword
+	matched, _, err := libPassword.VerifyAndUpgrade(oldPassword, user.UserPassword, user.UserSalt)
+	return err == nil && matched
+}
+
+// validateNewPassword 校验新密码不能与原密码相同。
+func validateNewPassword(oldPassword, newPassword string) error {
+	if oldPassword == newPassword {
+		return gerror.New("新密码不能与原密码相同")
+	}
+	return nil
 }

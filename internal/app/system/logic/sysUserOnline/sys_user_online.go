@@ -181,6 +181,41 @@ func (s *sSysUserOnline) ForceLogout(ctx context.Context, ids []int) (err error)
 	return
 }
 
+// ForceLogoutByUserName 吊销指定用户名下的全部在线会话。
+// 先清理在线记录，再逐个删除缓存中的 token；单个 token 已失效不阻断其余清理。
+func (s *sSysUserOnline) ForceLogoutByUserName(ctx context.Context, userName string) (err error) {
+	if userName == "" {
+		return nil
+	}
+	var onlineList []*entity.SysUserOnline
+	err = g.Try(ctx, func(ctx context.Context) {
+		err = dao.SysUserOnline.Ctx(ctx).
+			Where(dao.SysUserOnline.Columns().UserName, userName).
+			Scan(&onlineList)
+		liberr.ErrIsNil(ctx, err)
+		if len(onlineList) == 0 {
+			return
+		}
+		_, err = dao.SysUserOnline.Ctx(ctx).
+			Where(dao.SysUserOnline.Columns().UserName, userName).
+			Delete()
+		liberr.ErrIsNil(ctx, err)
+	})
+	if err != nil {
+		return err
+	}
+	for _, online := range onlineList {
+		if online == nil || online.Token == "" {
+			continue
+		}
+		if removeErr := service.GfToken().RemoveToken(ctx, online.Token); removeErr != nil {
+			// token 可能已过期或被并发退出清理，继续处理其余会话即可。
+			g.Log().Debug(ctx, removeErr)
+		}
+	}
+	return nil
+}
+
 func (s *sSysUserOnline) GetInfosByIds(ctx context.Context, ids []int) (onlineList []*entity.SysUserOnline, err error) {
 	err = dao.SysUserOnline.Ctx(ctx).Where(dao.SysUserOnline.Columns().Id+" in(?)", ids).Scan(&onlineList)
 	return

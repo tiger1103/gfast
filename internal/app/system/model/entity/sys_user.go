@@ -15,8 +15,8 @@ type SysUser struct {
 	Mobile        string      `json:"mobile"        description:"中国手机不带国家代码，国际手机号格式为：国家代码-手机号"`
 	UserNickname  string      `json:"userNickname"  description:"用户昵称"`
 	Birthday      int         `json:"birthday"      description:"生日"`
-	UserPassword  string      `json:"userPassword"  description:"登录密码;cmf_password加密"`
-	UserSalt      string      `json:"userSalt"      description:"加密盐"`
+	UserPassword  string      `json:"-"             description:"登录密码;cmf_password加密"`
+	UserSalt      string      `json:"-"             description:"加密盐"`
 	UserStatus    uint        `json:"userStatus"    description:"用户状态;0:禁用,1:正常,2:未验证"`
 	UserEmail     string      `json:"userEmail"     description:"用户登录邮箱"`
 	Sex           int         `json:"sex"           description:"性别;0:保密,1:男,2:女"`

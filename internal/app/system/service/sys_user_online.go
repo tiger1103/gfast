@@ -22,6 +22,7 @@ type (
 		UserIsOnline(ctx context.Context, token string) bool
 		DeleteOnlineByToken(ctx context.Context, token string) (err error)
 		ForceLogout(ctx context.Context, ids []int) (err error)
+		ForceLogoutByUserName(ctx context.Context, userName string) (err error)
 		GetInfosByIds(ctx context.Context, ids []int) (onlineList []*entity.SysUserOnline, err error)
 	}
 )

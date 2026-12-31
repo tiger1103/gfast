@@ -18,7 +18,6 @@ import (
 	"github.com/gogf/gf/v2/os/gtime"
 	"github.com/gogf/gf/v2/text/gstr"
 	"github.com/gogf/gf/v2/util/gconv"
-	"github.com/gogf/gf/v2/util/grand"
 	"github.com/mssola/user_agent"
 	"github.com/tiger1103/gfast/v3/api/v1/system"
 	commonService "github.com/tiger1103/gfast/v3/internal/app/common/service"
@@ -28,6 +27,7 @@ import (
 	"github.com/tiger1103/gfast/v3/internal/app/system/model/do"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model/entity"
 	"github.com/tiger1103/gfast/v3/internal/app/system/service"
+	"github.com/tiger1103/gfast/v3/library/libPassword"
 	"github.com/tiger1103/gfast/v3/library/libUtils"
 	"github.com/tiger1103/gfast/v3/library/liberr"
 )
@@ -63,10 +63,22 @@ func (s *sSysUser) GetAdminUserByUsernamePassword(ctx context.Context, req *syst
 	err = g.Try(ctx, func(ctx context.Context) {
 		user, err = s.GetUserByUsername(ctx, req.Username)
 		liberr.ErrIsNil(ctx, err)
-		liberr.ValueIsNil(user, "账号密码错误")
-		//验证密码
-		if libUtils.EncryptPassword(req.Password, user.UserSalt) != user.UserPassword {
+		if user == nil || user.UserPassword == "" {
+			// 不存在的账号也执行一次等成本计算，降低通过响应耗时枚举用户名的风险
+			libPassword.DummyVerify(req.Password)
 			liberr.ErrIsNil(ctx, gerror.New("账号密码错误"))
+		}
+		// 验证密码；旧版 MD5 哈希校验成功后返回需要升级的新哈希
+		matched, upgraded, verifyErr := libPassword.VerifyAndUpgrade(req.Password, user.UserPassword, user.UserSalt)
+		if verifyErr != nil {
+			g.Log().Error(ctx, verifyErr)
+			liberr.ErrIsNil(ctx, gerror.New("账号密码错误"))
+		}
+		if !matched {
+			liberr.ErrIsNil(ctx, gerror.New("账号密码错误"))
+		}
+		if upgraded != "" {
+			s.upgradePasswordHash(ctx, user, upgraded)
 		}
 		//账号状态
 		if user.UserStatus == 0 {
@@ -74,6 +86,46 @@ func (s *sSysUser) GetAdminUserByUsernamePassword(ctx context.Context, req *syst
 		}
 	})
 	return
+}
+
+// upgradePasswordHash 在登录成功后把旧哈希或弱参数哈希升级为当前 Argon2id 格式。
+// 使用旧哈希作为 CAS 条件，避免并发登录互相覆盖；升级失败不阻断登录。
+func (s *sSysUser) upgradePasswordHash(ctx context.Context, user *model.LoginUserRes, newHash string) {
+	if user == nil || newHash == "" {
+		return
+	}
+	oldHash := user.UserPassword
+	result, err := dao.SysUser.Ctx(ctx).
+		Where(dao.SysUser.Columns().Id, user.Id).
+		Where(dao.SysUser.Columns().UserPassword, oldHash).
+		Update(g.Map{
+			dao.SysUser.Columns().UserPassword: newHash,
+			dao.SysUser.Columns().UserSalt:     "",
+		})
+	if err != nil {
+		g.Log().Errorf(ctx, "升级用户口令哈希失败 userId=%d err=%v", user.Id, err)
+		return
+	}
+	affected, err := result.RowsAffected()
+	if err != nil {
+		g.Log().Errorf(ctx, "读取口令哈希升级结果失败 userId=%d err=%v", user.Id, err)
+		return
+	}
+	if affected > 0 {
+		user.UserPassword = newHash
+		user.UserSalt = ""
+		return
+	}
+	// 并发登录可能已由另一请求完成升级，读取最新哈希以保证 token 口令版本一致。
+	fresh, freshErr := s.GetUserById(ctx, user.Id)
+	if freshErr != nil || fresh == nil {
+		if freshErr != nil {
+			g.Log().Errorf(ctx, "读取升级后的用户口令哈希失败 userId=%d err=%v", user.Id, freshErr)
+		}
+		return
+	}
+	user.UserPassword = fresh.UserPassword
+	user.UserSalt = fresh.UserSalt
 }
 
 // GetUserByUsername 通过用户名获取用户信息
@@ -401,16 +453,18 @@ func (s *sSysUser) Add(ctx context.Context, req *system.UserAddReq) (err error) 
 	if err != nil {
 		return
 	}
-	req.UserSalt = grand.S(10)
-	req.Password = libUtils.EncryptPassword(req.Password, req.UserSalt)
+	password, err := libPassword.Hash(req.Password)
+	if err != nil {
+		return gerror.Wrap(err, "添加用户失败")
+	}
 	err = g.DB().Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {
 		err = g.Try(ctx, func(ctx context.Context) {
 			userId, e := dao.SysUser.Ctx(ctx).TX(tx).InsertAndGetId(do.SysUser{
 				UserName:     req.UserName,
 				Mobile:       req.Mobile,
 				UserNickname: req.NickName,
-				UserPassword: req.Password,
-				UserSalt:     req.UserSalt,
+				UserPassword: password,
+				UserSalt:     "",
 				UserStatus:   req.Status,
 				UserEmail:    req.Email,
 				Sex:          req.Sex,
@@ -584,15 +638,30 @@ func (s *sSysUser) GetUserPostIds(ctx context.Context, userId uint64) (postIds [
 
 // ResetUserPwd 重置用户密码
 func (s *sSysUser) ResetUserPwd(ctx context.Context, req *system.UserResetPwdReq) (err error) {
-	salt := grand.S(10)
-	password := libUtils.EncryptPassword(req.Password, salt)
+	password, hashErr := libPassword.Hash(req.Password)
+	if hashErr != nil {
+		return gerror.Wrap(hashErr, "重置用户密码失败")
+	}
 	err = g.Try(ctx, func(ctx context.Context) {
 		_, err = dao.SysUser.Ctx(ctx).WherePri(req.Id).Update(g.Map{
-			dao.SysUser.Columns().UserSalt:     salt,
+			dao.SysUser.Columns().UserSalt:     "",
 			dao.SysUser.Columns().UserPassword: password,
 		})
 		liberr.ErrIsNil(ctx, err, "重置用户密码失败")
 	})
+	if err != nil {
+		return
+	}
+	user, userErr := s.GetUserInfoById(ctx, req.Id)
+	if userErr != nil {
+		g.Log().Error(ctx, userErr)
+		return nil
+	}
+	if user != nil && user.UserName != "" {
+		if revokeErr := service.SysUserOnline().ForceLogoutByUserName(ctx, user.UserName); revokeErr != nil {
+			g.Log().Errorf(ctx, "重置口令后吊销在线会话失败 userId=%d err=%v", req.Id, revokeErr)
+		}
+	}
 	return
 }
 

@@ -13,13 +13,13 @@ import (
 	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/gogf/gf/v2/os/gctx"
-	"github.com/gogf/gf/v2/util/gconv"
 	"github.com/gogf/gf/v2/util/gmode"
 	"github.com/tiger1103/gfast/v3/api/v1/system"
 	"github.com/tiger1103/gfast/v3/internal/app/common/loginguard"
 	commonService "github.com/tiger1103/gfast/v3/internal/app/common/service"
 	"github.com/tiger1103/gfast/v3/internal/app/system/model"
 	"github.com/tiger1103/gfast/v3/internal/app/system/service"
+	"github.com/tiger1103/gfast/v3/library/libToken"
 	"github.com/tiger1103/gfast/v3/library/libUtils"
 )
 
@@ -84,10 +84,8 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 		Msg:       "登录成功",
 		Module:    "系统后台",
 	})
-	key := gconv.String(user.Id) + "-" + gmd5.MustEncryptString(user.UserName) + gmd5.MustEncryptString(user.UserPassword)
-	if g.Cfg().MustGet(ctx, "gfToken.multiLogin").Bool() {
-		key = gconv.String(user.Id) + "-" + gmd5.MustEncryptString(user.UserName) + gmd5.MustEncryptString(user.UserPassword+ip+userAgent)
-	}
+	// token key 绑定当前口令哈希版本；多端登录的唯一性由 gfast-token 的随机后缀提供。
+	key := libToken.Key(user.Id, user.UserName, user.UserPassword)
 	user.UserPassword = ""
 	token, err = service.GfToken().GenerateToken(ctx, key, user)
 	if err != nil {
